@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #0001;
+        }
+        h1 { color: #1e3a8a; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        #message { margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Management System</h1>
+        <p>Add a student to the database.</p>
+
+        <form id="studentForm">
+            <label>Student ID</label>
+            <input id="student_id" required placeholder="STU005">
+
+            <label>Name</label>
+            <input id="name" required placeholder="Student name">
+
+            <label>Department</label>
+            <input id="department" required value="Computer Science">
+
+            <label>Year</label>
+            <input id="year" type="number" min="1" max="4" required>
+
+            <button type="submit">Add Student</button>
+        </form>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        document.getElementById("studentForm")
+        .addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const student = {
+                student_id: document.getElementById("student_id").value,
+                name: document.getElementById("name").value,
+                department: document.getElementById("department").value,
+                year: document.getElementById("year").value
+            };
+
+            try {
+                const response = await fetch(
+                    "https://mv18vsjsm1.execute-api.us-east-1.amazonaws.com/students",
+                    {
+                        method: "POST",
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify(student)
+                    }
+                );
+
+                const result = await response.json();
+                document.getElementById("message").textContent =
+                    result.message || result.error;
+            } catch (error) {
+                document.getElementById("message").textContent =
+                    "Request failed. Please try again.";
+            }
+        });
+    </script>
+</body>
+</html>
